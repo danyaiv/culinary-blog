@@ -70,7 +70,7 @@ function App() {
   return (
     <div className="app-container">
       <header className="main-header">
-        <h1>Кулинарный блог</h1>
+        <h1>Рецептник семьи Ивановых</h1>
         <img src="assets/vilka.png" className="header-logo" />
       </header>
 

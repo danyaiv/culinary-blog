@@ -1,0 +1,235 @@
+:root{
+  --yellow:#ffd901;
+  --orange: #ff7c02;
+}
+
+/* Общие настройки */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: black; /* По ТЗ: цвет текста черный */
+}
+
+body {
+  background-color: #fdfdfd;
+  padding: 20px;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Шапка сайта */
+.main-header {
+  background-color: var(--yellow); /* По ТЗ: цвет фона заголовка */
+  padding: 15px 20px;
+  margin-bottom: 30px;
+}
+
+.main-header h1 {
+  color: white; /* Белый текст для контраста */
+  font-size: 24px;
+}
+
+/* Основная сетка (Адаптивность) */
+.main-content {
+  display: flex;
+  gap: 30px;
+}
+
+.recipes-section {
+  flex: 2; /* Занимает больше места на десктопе */
+}
+
+.sidebar {
+  flex: 1; /* Колонка формы и архива */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Оформление карточек/секций (По ТЗ) */
+.card-style {
+  box-shadow: 0.5em 1em 0.5em 0em rgba(64, 73, 59, 0.281); /* Точная тень из ТЗ */
+  border: dashed 0.1rem var(--yellow); /* Точная рамка из ТЗ */
+  border-radius: 15px; /* Точное закругление из ТЗ */
+  padding: 20px;
+  background-color: #fff;
+}
+
+/* Заголовки секций */
+h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--orange); /* По ТЗ: цвет нижней границы заголовков */
+}
+
+/* Стили формы */
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.form-group input, 
+.form-group textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Стили кнопок */
+.btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white; /* По ТЗ: цвет текста у кнопок белый */
+  transition: background-color 0.2s ease;
+}
+
+.btn-create {
+  background-color: var(--yellow); /* По ТЗ: фон кнопки Создать */
+  align-self: flex-start;
+}
+
+.btn-create:hover {
+  background-color: var(--orange); /* По ТЗ: кнопка Создать при наведении */
+}
+
+.btn-delete {
+  background-color: #CF3A15; /* По ТЗ: фон кнопки Удалить */
+}
+
+.btn-archive {
+  background-color: #A3AE9E; /* По ТЗ: фон кнопки Архив */
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Карточки активных рецептов */
+.recipe-card {
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+}
+
+.recipe-card:last-child {
+  border-bottom: none;
+}
+
+.recipe-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.recipe-card p {
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Архивный блок */
+.archive-section {
+  padding: 20px;
+}
+
+.archive-list {
+  list-style-type: square;
+  padding-left: 20px;
+}
+
+.archive-list li {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.empty-message {
+  color: #666;
+  font-style: italic;
+}
+
+/* Подвал */
+.main-footer {
+  margin-top: 40px;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+/* 1. Предотвращаем раздувание колонок Flexbox из-за длинных слов */
+.recipes-section, 
+.sidebar {
+  min-width: 0; /* Важнейшее свойство для Flexbox, разрешает сжатие */
+}
+
+/* 2. Задаем принудительный перенос строк для заголовков и текста рецепта */
+.recipe-card h3,
+.recipe-card p {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word; /* Принудительно разрывает длинные строки "ывавыва" */
+  text-align: left;       /* Выравнивание строго по левому краю */
+}
+
+/* 3. Гарантируем выравнивание элементов внутри карточки рецепта */
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Прижимает все элементы внутри карточки влево */
+  text-align: left;
+  width: 100%;
+}
+
+/* 4. Исправляем цвет заголовков (чтобы "Рецепты" не становились белыми) */
+h2 {
+  color: #000000 !important; /* Черный цвет по ТЗ */
+  font-size: 20px;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--orange);
+  text-align: left;
+}
+
+/* 5. Убедимся, что общая разметка не прижата к правому краю */
+.main-content {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Адаптивность для планшетов и мобильных телефонов */
+@media (max-width: 800px) {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .recipes-section {
+    order: 2; /* На мобильных список рецептов будет ниже формы */
+  }
+  
+  .sidebar {
+    order: 1;
+  }
+}

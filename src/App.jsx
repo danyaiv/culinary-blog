@@ -12,12 +12,12 @@ function App() {
     instructions: ''
   });
 
-  // Симуляция получения данных с "бэкенда" при монтировании
+ 
   useEffect(() => {
     setRecipes(initialData);
   }, []);
 
-  // Обработчик ввода в форму
+ 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -26,7 +26,7 @@ function App() {
     });
   };
 
-  // Создание нового рецепта
+ 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.title || !formData.author) {
@@ -35,14 +35,14 @@ function App() {
     }
 
     const newRecipe = {
-      id: Date.now(), // уникальный ID
+      id: Date.now(), 
       ...formData,
       status: 'active'
     };
 
     setRecipes([...recipes, newRecipe]);
     
-    // Сброс формы
+ 
     setFormData({
       author: '',
       title: '',
@@ -52,12 +52,12 @@ function App() {
     });
   };
 
-  // Удаление рецепта
+ 
   const handleDelete = (id) => {
     setRecipes(recipes.filter(recipe => recipe.id !== id));
   };
 
-  // Архивирование рецепта
+ 
   const handleArchive = (id) => {
     setRecipes(recipes.map(recipe => 
       recipe.id === id ? { ...recipe, status: 'archive' } : recipe
@@ -71,10 +71,11 @@ function App() {
     <div className="app-container">
       <header className="main-header">
         <h1>Кулинарный блог</h1>
+        <img src="assets/vilka.png" className="header-logo" />
       </header>
 
       <main className="main-content">
-        {/* Левая колонка: Активные рецепты */}
+        { }
         <section className="recipes-section card-style">
           <h2>Рецепты</h2>
           {activeRecipes.length === 0 ? (
@@ -106,9 +107,9 @@ function App() {
           )}
         </section>
 
-        {/* Правая колонка: Создание и Архив */}
+        { }
         <aside className="sidebar">
-          {/* Форма создания */}
+          { }
           <section className="create-section card-style">
             <h2>Добавить рецепт</h2>
             <form onSubmit={handleSubmit} className="recipe-form">
@@ -163,7 +164,7 @@ function App() {
             </form>
           </section>
 
-          {/* Список архивных рецептов */}
+          { }
           <section className="archive-section">
             <h2>Архив</h2>
             {archivedRecipes.length === 0 ? (
